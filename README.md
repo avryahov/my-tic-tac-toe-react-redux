@@ -91,20 +91,21 @@
 
 ---
 
-🔁 Как работает Redux-интеграция
-- Состояние игры (field, currentPlayer, isGameEnded, isDraw) хранится только в Redux store.
+🔁 Как работает интеграция с react-redux
+- Состояние игры (field, currentPlayer, isGameEnded, isDraw) хранится в Redux store.
 - Действия:
-  - { type: 'MOVE', payload: { index } } — ход игрока
-  - { type: 'RESET' } — сброс игры
-- Редюсер (reducer.js) — чистая функция, не мутирует состояние.
-- Перерендер происходит вручную:
-  - В main.jsx вызывается store.subscribe(render)
-  - При любом изменении store — перерисовывается всё приложение через root.render()
-- Нет:
-  - react-redux
+  - { type: 'MOVE', payload: { index } }
+  - { type: 'RESET' }
+- Редюсер — чистая функция без побочных эффектов.
+- Подключение к React:
+  - В main.jsx приложение обёрнуто в <Provider store={store}>
+  - В Game.jsx используются хуки:
+  - useSelector — для чтения состояния
+  - useDispatch — для отправки действий
+- Запрещено:
   - useReducer
-  - React Context
-  - Любых вспомогательных библиотек для интеграции
+  - React Context API
+  - Ручная подписка на store
 
 ---
 
