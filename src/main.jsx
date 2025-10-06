@@ -1,20 +1,17 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import { Provider } from "react-redux";
 import App from "./app/App.jsx";
+import "./index.css";
 import store from "./store/store";
 
 const container = document.getElementById("root");
 const root = createRoot(container);
 
-const render = () => {
-  root.render(
-    <StrictMode>
+root.render(
+  <StrictMode>
+    <Provider store={store}>
       <App />
-    </StrictMode>
-  );
-};
-
-render();
-
-store.subscribe(render);
+    </Provider>
+  </StrictMode>
+);

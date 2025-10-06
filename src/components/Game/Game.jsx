@@ -1,34 +1,25 @@
-import store from "../../store/store";
+import { useDispatch, useSelector } from "react-redux";
 import GameLayout from "./GameLayout";
 
-const getStateFromStore = () => {
-  const state = store.getState();
-  return {
-    field: state.field,
-    currentPlayer: state.currentPlayer,
-    isGameEnded: state.isGameEnded,
-    isDraw: state.isDraw,
-  };
-};
-
 const Game = () => {
+  const state = useSelector((state) => state);
+  const dispatch = useDispatch();
+
   const handleCellClick = (index) => {
-    store.dispatch({ type: "MOVE", payload: { index } });
+    dispatch({ type: "MOVE", payload: { index } });
   };
 
   const handleReset = () => {
-    store.dispatch({ type: "RESET" });
+    dispatch({ type: "RESET" });
   };
-
-  const { field, currentPlayer, isGameEnded, isDraw } = getStateFromStore();
 
   return (
     <GameLayout
-      field={field}
+      field={state.field}
       onCellClick={handleCellClick}
-      currentPlayer={currentPlayer}
-      isGameEnded={isGameEnded}
-      isDraw={isDraw}
+      currentPlayer={state.currentPlayer}
+      isGameEnded={state.isGameEnded}
+      isDraw={state.isDraw}
       onReset={handleReset}
     />
   );
